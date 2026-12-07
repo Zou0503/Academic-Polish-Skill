@@ -1,0 +1,13 @@
+{
+  "description": "限定词（hedge）与范围量化词词表，按层级分组。同一层级内的词视为强度相近；跨层级替换视为强度改变。possibility/evidential 为核心保护对象，quantifier_scope 为范围保护对象。",
+  "en": {
+    "possibility": ["may", "might", "could", "possibly", "potentially", "perhaps", "maybe", "conceivably"],
+    "evidential": ["suggest", "suggests", "suggested", "indicate", "indicates", "indicated", "appear", "appears", "appeared", "seem", "seems", "seemed", "likely", "unlikely", "probably", "presumably", "arguably", "tend to", "tends to", "tended to"],
+    "quantifier_scope": ["some", "several", "most", "many", "few", "often", "sometimes", "generally", "typically", "usually", "approximately", "roughly", "nearly", "in most cases", "to some extent", "in part"]
+  },
+  "zh": {
+    "possibility": ["可能", "或许", "也许", "大概", "有望"],
+    "evidential": ["提示", "暗示", "表明", "似乎", "倾向于", "据推测", "一定程度上", "在一定程度上"],
+    "quantifier_scope": ["部分", "多数", "大多数", "一些", "若干", "通常", "往往", "约", "左右", "几乎"]
+  }
+}

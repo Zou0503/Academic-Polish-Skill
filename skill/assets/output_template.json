@@ -1,0 +1,16 @@
+{
+  "case_id": "<输入案例标识，来自 case.json 或 task.md>",
+  "polished_text": "<润色后的完整文本>",
+  "changes": [
+    {
+      "original_sentence": "<原文句子，逐字>",
+      "revised_sentence": "<改后句子；无需修改时与原文相同>",
+      "change_type": "grammar | terminology | clarity | no_change",
+      "reason": "<修改理由；no_change 时写“原文已清晰准确，无需修改”>",
+      "hedge_check": "none | preserved | position_shifted",
+      "data_ref_check": "none | preserved"
+    }
+  ],
+  "status": "completed | partial | 无法判断",
+  "uncertainties": ["<材料缺口、歧义句、需人工确认项；无则空数组>"]
+}
