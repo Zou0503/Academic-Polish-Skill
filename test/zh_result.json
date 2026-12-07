@@ -1,0 +1,862 @@
+{
+ "case_id": "test-jiangao-zh",
+ "polished_text": "我准备讲4篇文献，一篇是ULM全流程的综述、一篇是定位算法基准测试、一篇定位方法和一篇跟踪方法。\n因为四篇文献都涉及了ULM的价值和原理，所以我就单拎出来讲。\n微血管结构和血流与组织功能密切相关，观察微血管可以帮助诊断一些癌症、糖尿病和心血管疾病。但传统超声看不清微血管，对比增强超声虽然提高了灵敏度，分辨率仍然受声波衍射极限限制，大约半个波长。而ULM超越了这个限制，分辨率可以达到十分之一波长，而且能给出血流的速度信息。\nULM 的核心思想借鉴了光学超分辨里的技术，不直接分辨连续的组织散射体，而是用可分离的单个点目标，也就是微泡来代替。向血液中注射微泡，用超声连续拍摄，捕捉每个微泡的点扩散函数，通过定位算法找出每个微泡的中心位置。由于微泡在血管中是流动的，所以把同一个微泡在不同帧中的位置累加起来，就能重建出血管的图像。\n文献一把 ULM 的完整流程概括成了七个环节：也就是数据采集、杂波滤波、运动校正、定位、追踪、映射和评测，并且给出了每个环节的要素和现有的方法。\n首先是数据采集。采集参数包括帧率、采集时间和微泡浓度，它们直接或间接地影响 ULM 性能，最终决定重建度和图像保真度。\n帧率主要影响追踪精度。高帧率可以减少链接模糊，改善杂波滤波；低帧率会导致追踪错误、方向或相位混叠。但高帧率也受硬件限制，大多数临床扫描仪只能做到几十赫兹。\n采集时间取决于饱和血管所需的微泡定位数量。对分辨率要求越高，所需时间越长；较小的血管流速较慢，也会需要更长的采集时间。由于采集时间比较长，在采集过程中患者的运动难以避免，而且使用手持探头也难以保证稳定成像。但是可以通过 Kalman 滤波追踪、运动校正、使用高帧率临床扫描仪以及提高微泡浓度等方法来解决。\n微泡浓度是最关键的参数。提高浓度可以减少采集时间，但增加信号重叠。最佳浓度难以预测，取决于采集的频率、组织、微泡配方、注射途径。作者建议制定一套标准化的滴定流程，并且要实时监测微泡信号。给药方式上，弹丸注射难以进行浓度调节，输注泵虽然更稳定但实验复杂度更高。\n另外，采集过程可以用对比特异性成像，比如脉冲反转、幅度调制。由于微泡对超声的响应是非线性的，而组织主要是线性的。通过这些方法，可以把线性组织回波抵消掉，只保留微泡的非线性谐波信号。这些方法在慢血流或大组织运动区域效果好，但需要多次发射，会降低帧率，而且需要依赖 B 模式来进行运动校正，以及会有残留的杂波。\n然后是杂波滤波和运动校正。\n这是一些杂波滤波的方法以及它们的优缺点。\n运动校正可以分为刚性和非刚性。刚性校正只处理平移和旋转；非刚性校正，也是目前的主流，通过图像配准实现，图像配准有两个关键组件，其中空间尺度因子衡量的是运动场的平滑度，相似性度量衡量的是两幅图像对齐的程度。除了图像配准，还可以用Doppler技术和射频域匹配的方法。\n然后是定位。\n使用的数据可以分为 RF 数据和图像数据。RF 数据信息更多，但噪声也更多，微泡信号在 RF 域不够稀疏。图像数据需要先做增强处理，再进行切块。\n定位方法有很多种，按两个维度分类：一是输出离散位置还是连续位置，二是是否使用 PSF 模型以及使用什么类型的PSF模型。\n影响定位性能的因素包括底层图像数据的离散化、微泡浓度、图像块大小、SNR。\n实际可以达到的定位精度，RF 数据可以达到 λ/250 到 λ/38，图像数据在 λ/60 到 λ/120，最佳情况下可以达到 0.03 到 0.08 个像素。关键是要保证足够的采样来覆盖 PSF，不是像素越小越好。\n接下来是追踪。\n分配准则中最简单的是距离，但高浓度或快血流下容易模糊。Kalman 滤波可以引入运动模型，减少分配的不确定性。其他特征包括形状、大小、强度、模板匹配、互相关。\n这是一些追踪算法以及它们的优缺点。\n一般的决策流程是帧率高、浓度低时用匈牙利算法；其他情况用多目标追踪算法如 MHT 或 MCMCDA。\n追踪后要进行轨迹后处理，包括最小轨迹长度去除噪声，以及轨迹聚类用于血管分组和填充空隙。\n这一页讲映射和评价指标。\n映射包含离散化和可视化两个问题。离散化的核心矛盾是像素大小：像素太大会导致细节丢失、血管合并；像素太小会导致数据膨胀、间隙多、重建度差。作者建议临床前用 5 到 30 微米，临床用 20 到 60 微米。可视化方面，轨迹填充的方法从直线连接演化到样条连接再到 Kalman 平滑。颜色图包括计数图、速度图、方向图。解决小血管可见性问题可以用非线性亮度映射；此外作者还建议如果图像显示的效果不好可以提供局部放大区域。\n评价指标分三种情况讨论。对于有 ground truth的数据，仿真数据用 Precision、Recall、AED、J_map，已知几何体模用Jaccard指数。对于有参考模态的数据，参考模态可以是 Micro-CT 和光学成像；对于无 ground truth的数据，指标包括定位精度、分辨率和重建度。\n文献二比较了七种定位算法，其中有3种都是插值类算法。\n实验用到了6个数据集和11个评价指标。\n这是 PALA 全局评分的结果。径向对称得分最高，然后是高斯拟合，无定位最低。此外还能得出插值类算法的特点，包括在低信噪比下容易出现网格伪影，误差分布有周期性峰值。无定位方法表现最差但速度最快，网格伪影最严重。\n文献三是基于情境感知深度学习的超分辨率超声定位显微镜技术，针对的是数据采集时间过长的问题。因为在微泡浓度较低的时候虽然定位比较准确，但填充血管慢，需要数分钟到数十分钟；高浓度下虽然填充快，但微泡重叠，分离困难，导致定位效率下降。目前已有的定位方法，像傅里叶滤波、稀疏恢复、压缩感知迭代比较慢，在较高微泡浓度下定位效果不好；已有的深度学习方法缺少活体 ground truth微泡位置，无法直接训练，而仿真方法无法模拟活体中复杂的微泡信号。\n而本文用生成对抗网络学习真实微泡信号分布，生成逼真训练模板；而且在仿真中引入亮度、寿命、速度、背景 Rician 噪声。本文使用DECODE 定位网络，联合计数损失和定位损失，直接预测位置、亮度和不确定性；在高浓度下提升了定位性能，并且提升了功能ULM的灵敏度。\n然后是实验方法。\n训练阶段：从活体超声图像提取微泡信号；让LSGAN 学习微泡分布，生成微泡模板库；随机采样 ground truth 位置，赋予亮度、速度、寿命；与模板卷积，加 Rician 噪声，生成模拟训练数据；训练 DECODE 网络。\n推理阶段：对DECODE网络输入活体时空超声数据，输出检测概率、亚像素坐标、亮度、不确定性；剔除高不确定性定位；用uTrack 进行配对和跟踪；最终生成超分辨率 ULM 图像。\n本文将所提出的方法与传统方法和其他两种深度学习方法进行了对比。仿真结果显示LOCA-ULM 在高浓度下平均检测准确率、平均漏检率、定位误差和计算性能上均优于其他三种方法。\n活体实验中，CAM 实验分别用活体 CAM 数据直接提取的微泡信号和用 LSGAN 生成的合成微泡模板进行训练：用合成模板训练的模型血管填充率达到 90.3%，高于真实微泡信号训练的结果和传统方法的结果。LSGAN 生成的微泡信号起到数据增强作用，提升泛化能力。\n大鼠脑成像：LOCA-ULM 揭示了传统方式缺失的密集血管网络，传统方法即使加上了最先进的微泡分离技术，也无法达到LOCA-ULM的分离性能。\n在不同的微泡注射速率下，对比LOCA-ULM和传统方法，LOCA-ULM 定位数量随浓度增加而增加，传统方法在最低注射速率下就已经饱和了。在 90 μL/min 下，传统方法加上微泡分离技术已经失效了，而LOCA-ULM仍然稳健。\n与 Deep-ULM、mSPCN 对比：LOCA-ULM能分辨其他方法无法分辨的相邻血管。\n大家看这张图，左边是 LOCA-ULM，右边是 Conventional，下面是 Deep-ULM 和 mSPCN。红色箭头标出的区域，LOCA-ULM 能清楚分辨相邻血管，其他方法做不到。\n然后是 LOCA-ULM 在功能 ULM 中的应用。\nfULM的核心矛盾是：高微泡浓度可以提高灵敏度，但会降低定位的鲁棒性；低浓度需要重复刺激和采集，延长采集时间。\n实验内容是对大鼠进行周期性的胡须刺激，同时进行较高速率的微泡注射，对大脑进行成像。\n结果显示LOCA-ULM的微泡计数比传统方法增加约 2 倍；两个区域的激活像素数增加 1.85 倍；在约 30 微米小血管中显示强激活，传统方法无响应；LOCA-ULM 6 个刺激周期即可达到传统方法 15 个周期的效果。\n这一页是 LOCA-ULM 的局限性和展望。\n局限：Ground truth 依赖传统方法定位，造成的误差会传播到后续步骤；更换成像设置需要重新训练；LSGAN 稳定训练需要大量空间隔离的微泡信号；仿真参数不准确可能降低性能；动物实验 n=1，统计效力有限；未验证曲阵探头等其他换能器。\n未来可以尝试用扩散模型等生成更真实微泡信号；用自监督学习减少对传统定位 ground truth 的依赖；将这个方法扩展到 3D 定位；还有应用于动态 ULM 和其他微泡相关超声应用。\n文献四是双向长短期记忆神经网络。\n现有微泡追踪方法中，局部窗口搜索依赖搜索半径和运动模型假设，在高密度、快血流条件下容易出错；全局线性分配更稳健，但仅依赖距离，在高密度或快血流时仍然不稳定。\n对于微泡追踪比较有挑战的场景是微泡密度高、血流速度快、复杂血流动力学、低信噪比的场景。\n本文提出基于 Bi-LSTM 神经网络的微泡配对与追踪方法；扩展 LSA 配对方法，提出融合成本矩阵，整合距离、亮度、相关系数三种特征；提出深度学习形式的 LSA 问题求解。\n这个方法的问题建模是线性分配问题：给定两帧中的微泡集合，找到最小总成本的分配方案。传统的成本函数仅使用欧几里得距离，而本文的融合成本矩阵整合了距离，幅度差和相关系数。\n这个神经网络：输入是 M×N×3 的成本矩阵；第一层 Bi-LSTM 按行处理，提取行上下文特征；第二层 Bi-LSTM 按列处理，提取列上下文特征；三个全连接层加 Softmax，输出 M×N 的软分配矩阵，表示每对微泡的配对概率。\n训练过程是…\n分别进行仿真实验、流模体实验和活体实验，将本文方法与另外两种追踪方法进行对比。\n然后是实验结果。\n仿真实验结果显示：低密度、慢速时三种差距比较小；高密度、快速时 Bi-LSTM 优于其他两种方法。\n流模体实验显示LSA-distance 速度明显低估，填充率低；LSA-fusion 和 Bi-LSTM 速度改善明显，填充率显著提高。\n活体小鼠脑结果显示：LSA-distance 血管图稀疏、碎片化，小血管看不清；LSA-fusion 改善，但部分血管速度低估；Bi-LSTM 最完整、最平滑，能清晰分辨相邻血管。\n活体大鼠脑结果中：LSA-distance 即使放宽持久性控制，仍然最稀疏；LSA-fusion 改善，但深部区域仍有噪声；Bi-LSTM 最完整重建，清晰描绘单血管。\n这一页是文献四的结论。\n本文方法的优势是：自动学习特征权重，避免人工偏差；在高密度、快血流、低信噪比场景下更鲁棒；泛化能力强，适用于不同动物模型和成像设置；可生成更完整的血管图，更准确的速度测量。\n局限性是：计算时间约为 LSA 的 2 倍；当前仅处理两帧之间的配对，未来可扩展多帧；训练依赖仿真数据，与真实数据可能有差距；集成到现有 ULM 流程可能涉及数据转移、跨平台等问题；LSTM 隐藏维度需根据微泡数量调整。\nBi-LSTM 方法在复杂场景下显著优于传统 LSA 方法；如果不想大改代码，LSA-fusion 是简单有效的替代方案。\n",
+ "changes": [
+  {
+   "original_sentence": "我准备讲4篇文献，一篇是ULM全流程的综述、一篇是定位算法基准测试、一篇定位方法和一篇跟踪方法。",
+   "revised_sentence": "我准备讲4篇文献，一篇是ULM全流程的综述、一篇是定位算法基准测试、一篇定位方法和一篇跟踪方法。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "因为四篇文献都涉及了ULM的价值和原理，所以我就单拎出来讲。",
+   "revised_sentence": "因为四篇文献都涉及了ULM的价值和原理，所以我就单拎出来讲。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "微血管结构和血流与组织功能密切相关，观察微血管可以帮助诊断一些癌症、糖尿病和心血管疾病。",
+   "revised_sentence": "微血管结构和血流与组织功能密切相关，观察微血管可以帮助诊断一些癌症、糖尿病和心血管疾病。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "preserved",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "但传统超声看不清微血管，对比增强超声虽然提高了灵敏度，分辨率仍然受声波衍射极限限制，大约半个波长。",
+   "revised_sentence": "但传统超声看不清微血管，对比增强超声虽然提高了灵敏度，分辨率仍然受声波衍射极限限制，大约半个波长。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "preserved",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "而ULM超越了这个限制，分辨率可以达到十分之一波长，而且能给出血流的速度信息。",
+   "revised_sentence": "而ULM超越了这个限制，分辨率可以达到十分之一波长，而且能给出血流的速度信息。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "ULM 的核心思想借鉴了光学超分辨里的技术，不直接分辨连续的组织散射体，而是用可分离的单个点目标，也就是微泡来代替。",
+   "revised_sentence": "ULM 的核心思想借鉴了光学超分辨里的技术，不直接分辨连续的组织散射体，而是用可分离的单个点目标，也就是微泡来代替。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "向血液中注射微泡，用超声连续拍摄，捕捉每个微泡的点扩散函数，通过定位算法找出每个微泡的中心位置。",
+   "revised_sentence": "向血液中注射微泡，用超声连续拍摄，捕捉每个微泡的点扩散函数，通过定位算法找出每个微泡的中心位置。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "由于微泡在血管中是流动的，所以把同一个微泡在不同帧中的位置累加起来，就能重建出血管的图像。",
+   "revised_sentence": "由于微泡在血管中是流动的，所以把同一个微泡在不同帧中的位置累加起来，就能重建出血管的图像。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "文献一把 ULM 的完整流程概括成了七个环节：也就是数据采集、杂波滤波、运动校正、定位、追踪、映射和评测，并且给出了每个环节的要素和现有的方法。",
+   "revised_sentence": "文献一把 ULM 的完整流程概括成了七个环节：也就是数据采集、杂波滤波、运动校正、定位、追踪、映射和评测，并且给出了每个环节的要素和现有的方法。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "首先是数据采集。",
+   "revised_sentence": "首先是数据采集。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "采集参数包括帧率、采集时间微泡浓度，它们直接或间接地影响 ULM 性能，最终决定重建度和图像保真度。",
+   "revised_sentence": "采集参数包括帧率、采集时间和微泡浓度，它们直接或间接地影响 ULM 性能，最终决定重建度和图像保真度。",
+   "change_type": "grammar",
+   "reason": "并列成分缺连词：「采集时间微泡浓度」补「和」，消除两个参数粘连。[数据/引用保护: 未改动]",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "帧率主要影响追踪精度。",
+   "revised_sentence": "帧率主要影响追踪精度。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "高帧率可以减少链接模糊，改善杂波滤波；低帧率会导致追踪错误、方向或相位混叠。",
+   "revised_sentence": "高帧率可以减少链接模糊，改善杂波滤波；低帧率会导致追踪错误、方向或相位混叠。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "但高帧率也受硬件限制，大多数临床扫描仪只能做到几十赫兹。",
+   "revised_sentence": "但高帧率也受硬件限制，大多数临床扫描仪只能做到几十赫兹。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "preserved",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "采集时间取决于饱和血管所需的微泡定位数量。",
+   "revised_sentence": "采集时间取决于饱和血管所需的微泡定位数量。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "对分辨率要求越高，所需时间越长、较小的血管流速较慢，也会需要更长的采集时间。",
+   "revised_sentence": "对分辨率要求越高，所需时间越长；较小的血管流速较慢，也会需要更长的采集时间。",
+   "change_type": "grammar",
+   "reason": "两个独立分句之间误用顿号，改为分号。",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "由于采集时间比较长，在采集过程中患者的运动难以避免，而且试用手持探头也难以保证稳定成像。",
+   "revised_sentence": "由于采集时间比较长，在采集过程中患者的运动难以避免，而且使用手持探头也难以保证稳定成像。",
+   "change_type": "grammar",
+   "reason": "错别字：「试用」改为「使用」。",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "但是可以通过 Kalman 滤波追踪、运动校正、使用高帧率临床扫描仪以及提高微泡浓度等方法来解决。",
+   "revised_sentence": "但是可以通过 Kalman 滤波追踪、运动校正、使用高帧率临床扫描仪以及提高微泡浓度等方法来解决。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "微泡浓度是最关键的参数。",
+   "revised_sentence": "微泡浓度是最关键的参数。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "提高浓度可以减少采集时间，但增加信号重叠。",
+   "revised_sentence": "提高浓度可以减少采集时间，但增加信号重叠。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "最佳浓度难以预测，取决于采集的频率、组织、微泡配方、注射途径。",
+   "revised_sentence": "最佳浓度难以预测，取决于采集的频率、组织、微泡配方、注射途径。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "作者建议制定一套标准化的滴定流程，并且要实时监测微泡信号。",
+   "revised_sentence": "作者建议制定一套标准化的滴定流程，并且要实时监测微泡信号。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "给药方式上，弹丸注射难以进行浓度调节，输注泵更虽然稳定但实验复杂度更高。",
+   "revised_sentence": "给药方式上，弹丸注射难以进行浓度调节，输注泵虽然更稳定但实验复杂度更高。",
+   "change_type": "grammar",
+   "reason": "副词语序错误：「更虽然」不成语法，「更」移至「虽然」后，保留与上句弹丸注射的对比含义。",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "另外，采集过程可以用对比特异性成像，比如脉冲反转、幅度调制。",
+   "revised_sentence": "另外，采集过程可以用对比特异性成像，比如脉冲反转、幅度调制。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "由于微泡对超声的响应是非线性的，而组织主要是线性的。",
+   "revised_sentence": "由于微泡对超声的响应是非线性的，而组织主要是线性的。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "通过这些方法，可以把线性组织回波抵消掉，只保留微泡的非线性谐波信号。",
+   "revised_sentence": "通过这些方法，可以把线性组织回波抵消掉，只保留微泡的非线性谐波信号。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "这些方法在慢血流或大组织运动区域效果好，但需要多次发射，会降低帧率，而且需要依赖 B 模式来进行运动校正；以及会有残留的杂波。",
+   "revised_sentence": "这些方法在慢血流或大组织运动区域效果好，但需要多次发射，会降低帧率，而且需要依赖 B 模式来进行运动校正，以及会有残留的杂波。",
+   "change_type": "grammar",
+   "reason": "「；以及」连接不当，分号改为逗号。",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "然后是杂波滤波和运动校正。",
+   "revised_sentence": "然后是杂波滤波和运动校正。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "这是一些杂波滤波的方法以及他们的优缺点。",
+   "revised_sentence": "这是一些杂波滤波的方法以及它们的优缺点。",
+   "change_type": "grammar",
+   "reason": "指物误用「他们」，改为「它们」。[限定词保护: 原文有一些，改文保留]",
+   "hedge_check": "preserved",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "运动校正可以分为刚性和非刚性。",
+   "revised_sentence": "运动校正可以分为刚性和非刚性。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "刚性校正只处理平移和旋转；非刚性校正，也是目前的主流，通过图像配准实现，图像配准有两个关键组件，其中空间尺度因子衡量的是运动场的平滑度，相似性度量衡量的是两幅图像对齐的程度。",
+   "revised_sentence": "刚性校正只处理平移和旋转；非刚性校正，也是目前的主流，通过图像配准实现，图像配准有两个关键组件，其中空间尺度因子衡量的是运动场的平滑度，相似性度量衡量的是两幅图像对齐的程度。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "除了图像配准，还可以用doppler技术和射频域匹配的方法。",
+   "revised_sentence": "除了图像配准，还可以用Doppler技术和射频域匹配的方法。",
+   "change_type": "terminology",
+   "reason": "人名来源术语大小写：doppler 改为 Doppler。",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "然后是定位。",
+   "revised_sentence": "然后是定位。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "使用的数据可以分为 RF 数据和图像数据。",
+   "revised_sentence": "使用的数据可以分为 RF 数据和图像数据。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "RF 数据信息更多，但噪声也更多，微泡信号在 RF 域不够稀疏。",
+   "revised_sentence": "RF 数据信息更多，但噪声也更多，微泡信号在 RF 域不够稀疏。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "图像数据需要先做增强处理，再进行切块。",
+   "revised_sentence": "图像数据需要先做增强处理，再进行切块。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "定位方法有很多种，按两个维度分类：一是输出离散位置还是连续位置，二是是否使用 PSF 模型以及使用什么类型的PSF模型。",
+   "revised_sentence": "定位方法有很多种，按两个维度分类：一是输出离散位置还是连续位置，二是是否使用 PSF 模型以及使用什么类型的PSF模型。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "影响定位性能的因素包括底层图像数据的离散化、微泡浓度、图像块大小、SNR。",
+   "revised_sentence": "影响定位性能的因素包括底层图像数据的离散化、微泡浓度、图像块大小、SNR。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "实际可以达到的定位精度，RF 数据可以达到 λ/250 到 λ/38，图像数据在 λ/60 到 λ/120，最佳情况下可以达到 0.03 到 0.08 个像素。",
+   "revised_sentence": "实际可以达到的定位精度，RF 数据可以达到 λ/250 到 λ/38，图像数据在 λ/60 到 λ/120，最佳情况下可以达到 0.03 到 0.08 个像素。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "关键是要保证足够的采样来覆盖 PSF，不是像素越小越好。",
+   "revised_sentence": "关键是要保证足够的采样来覆盖 PSF，不是像素越小越好。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "接下来是追踪。",
+   "revised_sentence": "接下来是追踪。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "分配准则中最简单的是距离，但高浓度或快血流下容易模糊。",
+   "revised_sentence": "分配准则中最简单的是距离，但高浓度或快血流下容易模糊。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Kalman 滤波可以引入运动模型，减少分配的不确定性。",
+   "revised_sentence": "Kalman 滤波可以引入运动模型，减少分配的不确定性。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "其他特征包括形状、大小、强度、模板匹配、互相关。",
+   "revised_sentence": "其他特征包括形状、大小、强度、模板匹配、互相关。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "这是一些追踪算法以及他们的优缺点。",
+   "revised_sentence": "这是一些追踪算法以及它们的优缺点。",
+   "change_type": "grammar",
+   "reason": "指物误用「他们」，改为「它们」。[限定词保护: 原文有一些，改文保留]",
+   "hedge_check": "preserved",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "一般的决策流程是帧率高、浓度低时用匈牙利算法；其他情况用多目标追踪算法如 MHT 或 MCMCDA。",
+   "revised_sentence": "一般的决策流程是帧率高、浓度低时用匈牙利算法；其他情况用多目标追踪算法如 MHT 或 MCMCDA。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "追踪后要进行轨迹后处理，包括最小轨迹长度去除噪声，以及轨迹聚类用于血管分组和填充空隙。",
+   "revised_sentence": "追踪后要进行轨迹后处理，包括最小轨迹长度去除噪声，以及轨迹聚类用于血管分组和填充空隙。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "这一页讲映射和评价指标。",
+   "revised_sentence": "这一页讲映射和评价指标。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "映射包含离散化和可视化两个问题。",
+   "revised_sentence": "映射包含离散化和可视化两个问题。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "离散化的核心矛盾是像素大小：像素太大会导致细节丢失、血管合并；像素太小会导致数据膨胀、间隙多、重建度差。",
+   "revised_sentence": "离散化的核心矛盾是像素大小：像素太大会导致细节丢失、血管合并；像素太小会导致数据膨胀、间隙多、重建度差。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "作者建议临床前用 5 到 30 微米，临床用 20 到 60 微米。",
+   "revised_sentence": "作者建议临床前用 5 到 30 微米，临床用 20 到 60 微米。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "可视化方面，轨迹填充的方法从直线连接演化到样条连接再到 Kalman 平滑。",
+   "revised_sentence": "可视化方面，轨迹填充的方法从直线连接演化到样条连接再到 Kalman 平滑。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "颜色图包括计数图、速度图、方向图。",
+   "revised_sentence": "颜色图包括计数图、速度图、方向图。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "解决小血管可见性问题可以用非线性亮度映射；此外作者还建议如果图像显示的效果不好可以提供局部放大区域。",
+   "revised_sentence": "解决小血管可见性问题可以用非线性亮度映射；此外作者还建议如果图像显示的效果不好可以提供局部放大区域。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "评价指标分三种情况讨论。",
+   "revised_sentence": "评价指标分三种情况讨论。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "对于有 ground truth的数据，仿真数据用 Precision、Recall、AED、J_map，已知几何体模用Jaccard指数。",
+   "revised_sentence": "对于有 ground truth的数据，仿真数据用 Precision、Recall、AED、J_map，已知几何体模用Jaccard指数。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "对于有参考模态的数据，参考模态可以是 Micro-CT 和光学成像；对于无 ground truth的数据，指标包括定位精度、分辨率和重建度。",
+   "revised_sentence": "对于有参考模态的数据，参考模态可以是 Micro-CT 和光学成像；对于无 ground truth的数据，指标包括定位精度、分辨率和重建度。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "文献二比较了七种定位算法，其中有3中都是插值类算法。",
+   "revised_sentence": "文献二比较了七种定位算法，其中有3种都是插值类算法。",
+   "change_type": "grammar",
+   "reason": "错别字：量词「3中」改为「3种」，数字 3 与中文数词「七」未动。[数据/引用保护: 未改动]",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "实验用到了6个数据集和11个评价指标。",
+   "revised_sentence": "实验用到了6个数据集和11个评价指标。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "这是是 PALA 全局评分的结果。",
+   "revised_sentence": "这是 PALA 全局评分的结果。",
+   "change_type": "grammar",
+   "reason": "衍字：「这是是」删一「是」。",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "径向对称得分最高，然后是高斯拟合， 无定位最低。",
+   "revised_sentence": "径向对称得分最高，然后是高斯拟合，无定位最低。",
+   "change_type": "grammar",
+   "reason": "中文逗号后多余空格，删除。",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "此外还能得出插值类算法，包括在低 信噪比下容易出现网格伪影，误差分布有周期性峰值。",
+   "revised_sentence": "此外还能得出插值类算法的特点，包括在低信噪比下容易出现网格伪影，误差分布有周期性峰值。",
+   "change_type": "grammar",
+   "reason": "谓语「得出」缺宾语中心语，补「的特点」；删「低 信噪比」间多余空格。",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "无定位方法表现最差但速度最快，网格伪影最严重。",
+   "revised_sentence": "无定位方法表现最差但速度最快，网格伪影最严重。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "文献三是基于情境感知深度学习的超分辨率超声定位显微镜技术针对的是数据采集时间过长的问题。",
+   "revised_sentence": "文献三是基于情境感知深度学习的超分辨率超声定位显微镜技术，针对的是数据采集时间过长的问题。",
+   "change_type": "grammar",
+   "reason": "句式杂糅：「是…技术针对的是…」两套谓语粘连，加逗号切分为连贯表述。",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "因为在微泡浓度较低的时候虽然定位比较准确，但填充血管慢，需要数分钟到数十分钟；高浓度下虽然上填充快，但微泡重叠，分离困难，导致定位效率下降。",
+   "revised_sentence": "因为在微泡浓度较低的时候虽然定位比较准确，但填充血管慢，需要数分钟到数十分钟；高浓度下虽然填充快，但微泡重叠，分离困难，导致定位效率下降。",
+   "change_type": "grammar",
+   "reason": "衍字：「虽然上填充快」删「上」。中文数词「十」未动。[数据/引用保护: 未改动]",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "目前已有的定位方法，像傅里叶滤波、稀疏恢复、压缩感知迭代比较慢，在较高微泡浓度下定位效果不好；已有的深度学习方法缺少活体 ground truth微泡位置，无法直接训练，而仿真方法无法模拟活体中复杂的微泡信号。",
+   "revised_sentence": "目前已有的定位方法，像傅里叶滤波、稀疏恢复、压缩感知迭代比较慢，在较高微泡浓度下定位效果不好；已有的深度学习方法缺少活体 ground truth微泡位置，无法直接训练，而仿真方法无法模拟活体中复杂的微泡信号。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "而本文用生成对抗网络学习真实微泡信号分布，生成逼真训练模板；而且在仿真中引入亮度、寿命、速度、背景 Rician 噪声。",
+   "revised_sentence": "而本文用生成对抗网络学习真实微泡信号分布，生成逼真训练模板；而且在仿真中引入亮度、寿命、速度、背景 Rician 噪声。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "本文使用DECODE 定位网络，联合计数损失和定位损失，直接预测位置、亮度和不确定性；在高浓度下提升了定位性能，并且提升了功能ULM的灵敏度。",
+   "revised_sentence": "本文使用DECODE 定位网络，联合计数损失和定位损失，直接预测位置、亮度和不确定性；在高浓度下提升了定位性能，并且提升了功能ULM的灵敏度。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "然后是实验方法。",
+   "revised_sentence": "然后是实验方法。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "训练阶段：从活体超声图像提取微泡信号；让LSGAN 学习微泡分布，生成微泡模板库；随机采样 ground truth 位置，赋予亮度、速度、寿命；与模板卷积，加 Rician 噪声，生成模拟训练数据；训练 DECODE 网络。",
+   "revised_sentence": "训练阶段：从活体超声图像提取微泡信号；让LSGAN 学习微泡分布，生成微泡模板库；随机采样 ground truth 位置，赋予亮度、速度、寿命；与模板卷积，加 Rician 噪声，生成模拟训练数据；训练 DECODE 网络。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "推理阶段：对DECODE网络输入活体时空超声数据，输出检测概率、亚像素坐标、亮度、不确定性；剔除高不确定性定位；用uTrack 进行配对和跟踪；最终生成超分辨率 ULM 图像。",
+   "revised_sentence": "推理阶段：对DECODE网络输入活体时空超声数据，输出检测概率、亚像素坐标、亮度、不确定性；剔除高不确定性定位；用uTrack 进行配对和跟踪；最终生成超分辨率 ULM 图像。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "本文将所提出的方法与传统方法和其他两种深度学习方法进行了对比。",
+   "revised_sentence": "本文将所提出的方法与传统方法和其他两种深度学习方法进行了对比。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "仿真结果显示LOCA-ULM 在高浓度下平均检测准确率、平均漏检率、定位误差和计算性能上均优于其他三种方法。",
+   "revised_sentence": "仿真结果显示LOCA-ULM 在高浓度下平均检测准确率、平均漏检率、定位误差和计算性能上均优于其他三种方法。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "活体实验中，CAM 实验分别用活体 CAM 数据直接提取的微泡信号和用 LSGAN 生成的合成微泡模板进行训练：用合成模板训练的模型血管填充率达到 90.3%，高于真实微泡信号训练的结果和传统方法的结果。",
+   "revised_sentence": "活体实验中，CAM 实验分别用活体 CAM 数据直接提取的微泡信号和用 LSGAN 生成的合成微泡模板进行训练：用合成模板训练的模型血管填充率达到 90.3%，高于真实微泡信号训练的结果和传统方法的结果。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "LSGAN 生成的微泡信号起到数据增强作用，提升泛化能力。",
+   "revised_sentence": "LSGAN 生成的微泡信号起到数据增强作用，提升泛化能力。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "大鼠脑成像：LOCA-ULM 揭示了传统方式缺失的密集血管网络，传统方法即使加上了最先进的微泡分离技术，也无法达到LOCA-ULM的分离性能。",
+   "revised_sentence": "大鼠脑成像：LOCA-ULM 揭示了传统方式缺失的密集血管网络，传统方法即使加上了最先进的微泡分离技术，也无法达到LOCA-ULM的分离性能。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "在不同的微泡注射速率下，对比LOCA-ULM和传统方法，LOCA-ULM 定位数量随浓度增加而增加，传统方法在最低注射速率下就已经饱和了。",
+   "revised_sentence": "在不同的微泡注射速率下，对比LOCA-ULM和传统方法，LOCA-ULM 定位数量随浓度增加而增加，传统方法在最低注射速率下就已经饱和了。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "在 90 μL/min 下，传统方法加上微泡分离技术已经失效了，而LOCA-ULM仍然稳健。",
+   "revised_sentence": "在 90 μL/min 下，传统方法加上微泡分离技术已经失效了，而LOCA-ULM仍然稳健。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "与 Deep-ULM、mSPCN 对比：LOCA-ULM能分辨其他方法无法分辨的相邻血管。",
+   "revised_sentence": "与 Deep-ULM、mSPCN 对比：LOCA-ULM能分辨其他方法无法分辨的相邻血管。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "大家看这张图，左边是 LOCA-ULM，右边是 Conventional，下面是 Deep-ULM 和 mSPCN。",
+   "revised_sentence": "大家看这张图，左边是 LOCA-ULM，右边是 Conventional，下面是 Deep-ULM 和 mSPCN。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "红色箭头标出的区域，LOCA-ULM 能清楚分辨相邻血管，其他方法做不到。",
+   "revised_sentence": "红色箭头标出的区域，LOCA-ULM 能清楚分辨相邻血管，其他方法做不到。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "然后是 LOCA-ULM 在功能 ULM 中的应用。",
+   "revised_sentence": "然后是 LOCA-ULM 在功能 ULM 中的应用。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "fULM的核心矛盾是：高微泡浓度可以提高灵敏度，但会降低定位的鲁棒性；低浓度需要重复刺激和采集，延长采集时间。",
+   "revised_sentence": "fULM的核心矛盾是：高微泡浓度可以提高灵敏度，但会降低定位的鲁棒性；低浓度需要重复刺激和采集，延长采集时间。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "实验内容是对大鼠进行周期性的胡须刺激，同时进行较高速率的微泡注射，对大脑进行成像。",
+   "revised_sentence": "实验内容是对大鼠进行周期性的胡须刺激，同时进行较高速率的微泡注射，对大脑进行成像。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "结果显示LOCA-ULM的微泡计数比传统方法增加约 2 倍；两个区域的激活像素数增加 1.85 倍；在约 30 微米小血管中显示强激活，传统方法无响应；LOCA-ULM 6 个刺激周期即可达到传统方法 15 个周期的效果。",
+   "revised_sentence": "结果显示LOCA-ULM的微泡计数比传统方法增加约 2 倍；两个区域的激活像素数增加 1.85 倍；在约 30 微米小血管中显示强激活，传统方法无响应；LOCA-ULM 6 个刺激周期即可达到传统方法 15 个周期的效果。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "preserved",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "这一页是 LOCA-ULM 的局限性和展望。",
+   "revised_sentence": "这一页是 LOCA-ULM 的局限性和展望。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "局限Ground truth 依赖传统方法定位，造成误差会传播到后续步骤；换成像设置需要重新训练；LSGAN 稳定训练需要大量空间隔离的微泡信号；仿真参数不准确可能降低性能；动物实验 n=1，统计效力有限；未验证曲阵探头等其他换能器。",
+   "revised_sentence": "局限：Ground truth 依赖传统方法定位，造成的误差会传播到后续步骤；更换成像设置需要重新训练；LSGAN 稳定训练需要大量空间隔离的微泡信号；仿真参数不准确可能降低性能；动物实验 n=1，统计效力有限；未验证曲阵探头等其他换能器。",
+   "change_type": "grammar",
+   "reason": "「局限」后缺标点，补冒号；「造成误差会传播」缺结构助词，补「的」；「换成像设置」缺字，按语境补「更」。n=1 未动。[限定词保护: 原文有可能，改文保留][数据/引用保护: 未改动]",
+   "hedge_check": "position_shifted",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "未来可以尝试用扩散模型等生成更真实微泡信号；用自监督学习减少对传统定位 ground truth 的依赖；将这个方法扩展到 3D 定位；还有应用于动态 ULM 和其他微泡相关超声应用。",
+   "revised_sentence": "未来可以尝试用扩散模型等生成更真实微泡信号；用自监督学习减少对传统定位 ground truth 的依赖；将这个方法扩展到 3D 定位；还有应用于动态 ULM 和其他微泡相关超声应用。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "文献四是双向长短期记忆神经网络。",
+   "revised_sentence": "文献四是双向长短期记忆神经网络。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "现有微泡追踪方法中，局部窗口搜索依赖搜索半径和运动模型假设，在高密度、快血流条件下时容易出错；全局线性分配更稳健，但仅依赖距离，在高密度或快血流时仍然不稳定。",
+   "revised_sentence": "现有微泡追踪方法中，局部窗口搜索依赖搜索半径和运动模型假设，在高密度、快血流条件下容易出错；全局线性分配更稳健，但仅依赖距离，在高密度或快血流时仍然不稳定。",
+   "change_type": "grammar",
+   "reason": "「条件下时」杂糅，删「时」。",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "对于微泡追踪比较有挑战的场景是微泡密度高、血流速度快、复杂血流动力学、低信噪比的场景。",
+   "revised_sentence": "对于微泡追踪比较有挑战的场景是微泡密度高、血流速度快、复杂血流动力学、低信噪比的场景。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "本文提出基于 Bi-LSTM 神经网络的微泡配对与追踪方法；扩展 LSA 配对方法，提出融合成本矩阵，整合距离、亮度、相关系数三种特征；提出深度学习形式的 LSA 问题求解。",
+   "revised_sentence": "本文提出基于 Bi-LSTM 神经网络的微泡配对与追踪方法；扩展 LSA 配对方法，提出融合成本矩阵，整合距离、亮度、相关系数三种特征；提出深度学习形式的 LSA 问题求解。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "这个方法的问题建模是线性分配问题：给定两帧中的微泡集合，找到最小总成本的分配方案。",
+   "revised_sentence": "这个方法的问题建模是线性分配问题：给定两帧中的微泡集合，找到最小总成本的分配方案。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "传统的成本函数仅使用欧几里得距离，而本文的融合成本矩阵整合了距离，幅度差和相关系数。",
+   "revised_sentence": "传统的成本函数仅使用欧几里得距离，而本文的融合成本矩阵整合了距离，幅度差和相关系数。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "这个神经网络：输入是 M×N×3 的成本矩阵；第一层 Bi-LSTM 按行处理，提取行上下文特征；第二层 Bi-LSTM 按列处理，提取列上下文特征；三个全连接层加 Softmax，输出 M×N 的软分配矩阵，表示每对微泡的配对概率。",
+   "revised_sentence": "这个神经网络：输入是 M×N×3 的成本矩阵；第一层 Bi-LSTM 按行处理，提取行上下文特征；第二层 Bi-LSTM 按列处理，提取列上下文特征；三个全连接层加 Softmax，输出 M×N 的软分配矩阵，表示每对微泡的配对概率。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "训练过程是…",
+   "revised_sentence": "训练过程是…",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "分别进行仿真实验、流模体实验和活体实验，将本文方法与另外两种追踪方法进行对比。",
+   "revised_sentence": "分别进行仿真实验、流模体实验和活体实验，将本文方法与另外两种追踪方法进行对比。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "然后是实验结果。",
+   "revised_sentence": "然后是实验结果。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "仿真实验结果显示：低密度、慢速时三种差距比较小；高密度、快速时 Bi-LSTM 优于其他两种方法。",
+   "revised_sentence": "仿真实验结果显示：低密度、慢速时三种差距比较小；高密度、快速时 Bi-LSTM 优于其他两种方法。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "流模体实验显示LSA-distance 速度明显低估，填充率低；LSA-fusion 和 Bi-LSTM 速度改善明显，填充率显著提高。",
+   "revised_sentence": "流模体实验显示LSA-distance 速度明显低估，填充率低；LSA-fusion 和 Bi-LSTM 速度改善明显，填充率显著提高。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "活体小鼠脑结果显示：LSA-distance 血管图稀疏、碎片化，小血管看不清；LSA-fusion 改善，但部分血管速度低估；Bi-LSTM 最完整、最平滑，能清晰分辨相邻血管。",
+   "revised_sentence": "活体小鼠脑结果显示：LSA-distance 血管图稀疏、碎片化，小血管看不清；LSA-fusion 改善，但部分血管速度低估；Bi-LSTM 最完整、最平滑，能清晰分辨相邻血管。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "preserved",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "活体大鼠脑结果中：LSA-distance 即使放宽持久性控制，仍然最稀疏；LSA-fusion 改善，但深部区域仍有噪声；Bi-LSTM 最完整重建，清晰描绘单血管。",
+   "revised_sentence": "活体大鼠脑结果中：LSA-distance 即使放宽持久性控制，仍然最稀疏；LSA-fusion 改善，但深部区域仍有噪声；Bi-LSTM 最完整重建，清晰描绘单血管。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "这一页是文献四的结论。",
+   "revised_sentence": "这一页是文献四的结论。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "本文方法的优势是：自动学习特征权重，避免人工偏差；在高密度、快血流、低信噪比场景下更鲁棒；泛化能力强，适用于不同动物模型和成像设置；可生成更完整的血管图，更准确的速度测量。",
+   "revised_sentence": "本文方法的优势是：自动学习特征权重，避免人工偏差；在高密度、快血流、低信噪比场景下更鲁棒；泛化能力强，适用于不同动物模型和成像设置；可生成更完整的血管图，更准确的速度测量。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "局限性是：计算时间约为 LSA 的 2 倍；当前仅处理两帧之间的配对，未来可扩展多帧；训练依赖仿真数据，与真实数据可能有差距；集成到现有 ULM 流程可能涉及数据转移、跨平台等问题；LSTM 隐藏维度需根据微泡数量调整。",
+   "revised_sentence": "局限性是：计算时间约为 LSA 的 2 倍；当前仅处理两帧之间的配对，未来可扩展多帧；训练依赖仿真数据，与真实数据可能有差距；集成到现有 ULM 流程可能涉及数据转移、跨平台等问题；LSTM 隐藏维度需根据微泡数量调整。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "preserved",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "Bi-LSTM 方法在复杂场景下显著优于传统 LSA 方法；如果不想大改代码，LSA-fusion 是简单有效的替代方案。",
+   "revised_sentence": "Bi-LSTM 方法在复杂场景下显著优于传统 LSA 方法；如果不想大改代码，LSA-fusion 是简单有效的替代方案。",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  }
+ ],
+ "status": "completed",
+ "uncertainties": [
+  "目标文体未指定：输入为课堂文献汇报讲稿（口语语体为其文体特征，非错误），本次按「保持讲稿语体、只修硬错误」处理；如需改为书面学术文体，请确认后重跑。",
+  "原句「训练过程是…」内容缺失（省略号处无正文），无法润色，已保留原文，建议作者补充。",
+  "原句「此外还能得出插值类算法，包括在低信噪比下…」成分残缺，补全为「得出插值类算法的特点」系基于语境推断，建议人工确认作者原意。",
+  "原句「输注泵更虽然稳定但实验复杂度更高」按对比语境调整为「虽然更稳定」；若作者本意仅为「虽然稳定」，可进一步删去「更」。",
+  "原句「换成像设置需要重新训练」按「更换成像设置」补字，系结合 LSGAN 重新训练的语境推断，建议人工确认。"
+ ]
+}

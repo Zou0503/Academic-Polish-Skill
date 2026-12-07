@@ -1,0 +1,644 @@
+{
+ "case_id": "test-jiangao-en",
+ "polished_text": "Page 1\nGood morning, Professor and fellow classmates. I am xxx from Group 3. Today, our group will analyze the academic stylistic features of a highly cited medical AI paper titled \"Clinically applicable deep learning for diagnosis and referral in retinal disease.\"\nPage 2\nFirst, let’s look at the article overview and the title analysis. This paper was published in Nature Medicine in 2018, which is a top-tier journal with an impact factor over 52. The journal focuses heavily on translational medicine and clinical applications.\nPage 3\nThe title of this paper is a classic example of excellent academic titling. It is specific, concise, and objective. We can break it down into four elements: The objective is \"clinically applicable\"; the tasks are \"diagnosis and referral\"; the field is \"retinal disease\"; and the method is \"deep learning\". Every word serves a purpose and clearly tells the reader what the study is about.\nPage 4\nMoving on to Part 2: Personal Pronouns. We analyzed the opening prose of the Results section. As you can see from the table, the authors rarely use second or third-person pronouns. Instead, there is a massive use of \"Zero person\"—467 times—compared to only 8 first-person pronouns.\nPage 5\nNow, let's look at specific examples to understand this. In this article, the authors use a combination of two sentence structures.\nFirst, look at the top example: \"We developed our architecture...\" Here, they intentionally use the first-person pronoun \"We\". This serves a clear purpose: to highlight the importance of the team and take credit for what they actually did in the project.\nAt the same time, they also use sentences like the ones in the middle: \"It was trained with 877 clinical OCT scans...\" and \"These OCT scans were automatically segmented using our segmentation network...\" This is the use of passive voice. By using passive voice, they emphasize the experimental process itself and effectively de-emphasize the author's persona.\nNotice the contrast in the next example: They could have said \"Our segmentation network automatically segmented these scans\", but they chose to say \"These OCT scans were automatically segmented using our segmentation network\". By treating research objects as sentence subjects, they shift the reader's focus from \"who did it\" to \"what was done\". This helps establish a reliable, confident, and professional linguistic style in their academic writing.\nPage 6\nNext is Part 3: Nominalization. Nominalization expresses actions or processes as nouns. We found that the authors use this technique extensively to increase precision. For example, instead of saying \"we diagnose and refer patients,\" they use the noun phrase \"diagnosis and referral\" in the title to name the clinical tasks.\nPage 7\nNominalization also helps with information density. Let's compare. The original sentence uses \"designed for clinical evaluation and deployment\". If we rewrite it using verbs—\"designed so that they can be evaluated and deployed\"—the sentence becomes longer and more conversational. Thus, nominalization allows the authors to pack more information into fewer words while maintaining a formal academic tone.\nPage 8\nPart 4 focuses on Word Choice. The paper uses highly specific clinical vocabulary. Terms like \"clinically applicable,\" \"referral,\" \"triage,\" and \"sight-threatening\" carry distinct clinical meanings. They distinguish the imaging method (like OCT) from disease risk and care decisions. This contributes to the text's precision.\nPage 9\nThe authors also use strategic hedging. Words like \"may\" and \"could\" are used to limit their claims. For instance, they state that it \"may not be possible\" to use the framework in other pathways. This shows academic caution. Interestingly, in one instance, \"suggested\" is used, meaning the AI model recommended an incorrect decision. It acts as a subtle disclaimer, reminding readers that AI is just a tool, and final clinical decisions rely on human doctors.\nPage 10\nNow, let's look at Sentence Complexity. Our sample shows that the average sentence length is about 26 words. The longest sentence is 43 words, and the shortest is 16.\nPage 11\nDespite the long sentences, the reading experience is not overwhelming. Why? Because 68.8% of the sentences are simple sentences. They use these simple sentences to state background facts clearly. Complex and compound-complex sentences are reserved for explaining deeper logic and challenges.\nPage 12\nTo keep the text cohesive, the authors use explicit connectives like \"First, Second, Finally\" to list the three key challenges. They also use lexical repetition, repeating \"AI tools\" four times to anchor the topic. Reference words like \"such,\" \"this technology,\" and \"these criteria\" tightly bind the sentences together.\nPage 13\nFinally, let's summarize the academic style. We identified three main features:\n1.  Precision: Achieved through accurate clinical terminology.\n2.  Caution: Achieved through strategic hedging words.\n3.  Objectivity: Achieved through heavy use of passive voice and zero-person constructions.\nCompared to the textbook samples, this article shares similarities in using connectives and nominalization for cohesion. However, it has a significantly higher frequency of passive voice and medical abbreviations, reflecting the specific conventions of top-tier medical journals.\nPage 14\nThat concludes our group's presentation. Thank you for your time and attention.\n",
+ "changes": [
+  {
+   "original_sentence": "Page 1",
+   "revised_sentence": "Page 1",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "Good morning, Professor and fellow classmates.",
+   "revised_sentence": "Good morning, Professor and fellow classmates.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "I am xxx from Group 3.",
+   "revised_sentence": "I am xxx from Group 3.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "Today, our group will analyze the academic stylistic features of a highly cited medical AI paper titled \"Clinically applicable deep learning for diagnosis and referral in retinal disease.\"",
+   "revised_sentence": "Today, our group will analyze the academic stylistic features of a highly cited medical AI paper titled \"Clinically applicable deep learning for diagnosis and referral in retinal disease.\"",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Page 2",
+   "revised_sentence": "Page 2",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "First, let’s look at the article overview and the title analysis.",
+   "revised_sentence": "First, let’s look at the article overview and the title analysis.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "This paper was published in Nature Medicine in 2018, which is a top-tier journal with an impact factor over 52.",
+   "revised_sentence": "This paper was published in Nature Medicine in 2018, which is a top-tier journal with an impact factor over 52.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "The journal focuses heavily on translational medicine and clinical applications.",
+   "revised_sentence": "The journal focuses heavily on translational medicine and clinical applications.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Page 3",
+   "revised_sentence": "Page 3",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "The title of this paper is a classic example of excellent academic titling.",
+   "revised_sentence": "The title of this paper is a classic example of excellent academic titling.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "It is specific, concise, and objective.",
+   "revised_sentence": "It is specific, concise, and objective.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "We can break it down into four elements: The objective is \"clinically applicable\"; the tasks are \"diagnosis and referral\"; the field is \"retinal disease\"; and the method is \"deep learning\".",
+   "revised_sentence": "We can break it down into four elements: The objective is \"clinically applicable\"; the tasks are \"diagnosis and referral\"; the field is \"retinal disease\"; and the method is \"deep learning\".",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "Every word serves a purpose and clearly tells the reader what the study is about.",
+   "revised_sentence": "Every word serves a purpose and clearly tells the reader what the study is about.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Page 4",
+   "revised_sentence": "Page 4",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "Moving on to Part 2: Personal Pronouns.",
+   "revised_sentence": "Moving on to Part 2: Personal Pronouns.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "We analyzed the opening prose of the Results section.",
+   "revised_sentence": "We analyzed the opening prose of the Results section.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "As you can see from the table, the authors rarely use second or third-person pronouns.",
+   "revised_sentence": "As you can see from the table, the authors rarely use second or third-person pronouns.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Instead, there is a massive use of \"Zero person\"—467 times—compared to only 8 first-person pronouns.",
+   "revised_sentence": "Instead, there is a massive use of \"Zero person\"—467 times—compared to only 8 first-person pronouns.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "Page 5",
+   "revised_sentence": "Page 5",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "Now, let's look at specific examples to understand this.",
+   "revised_sentence": "Now, let's look at specific examples to understand this.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "In this article, the authors use a combination of two sentence structures.",
+   "revised_sentence": "In this article, the authors use a combination of two sentence structures.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "First, look at the top example: \"We developed our architecture...\"Here, they intentionally use the first-person pronoun \"We\".",
+   "revised_sentence": "First, look at the top example: \"We developed our architecture...\" Here, they intentionally use the first-person pronoun \"We\".",
+   "change_type": "grammar",
+   "reason": "引文结束与新句之间缺空格：'...\"Here' 改为 '...\" Here'。引号内直接引文未动。",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "This serves a clear purpose: to highlight the importance of the team and take credit for what they actually did in the project.",
+   "revised_sentence": "This serves a clear purpose: to highlight the importance of the team and take credit for what they actually did in the project.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "At the same time, they also use sentences like the ones in the middle: \"It was trained with 877 clinical OCT scans...\" and \"These OCT scans were automatically segmented using our segmentation network...\"This is the use of passive voice.",
+   "revised_sentence": "At the same time, they also use sentences like the ones in the middle: \"It was trained with 877 clinical OCT scans...\" and \"These OCT scans were automatically segmented using our segmentation network...\" This is the use of passive voice.",
+   "change_type": "grammar",
+   "reason": "引文结束与新句之间缺空格：'...\"This' 改为 '...\" This'。引号内直接引文与数字 877 未动。[数据/引用保护: 未改动]",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "By using passive voice, they emphasize the experimental process itself and effectively de-emphasize the author's persona.",
+   "revised_sentence": "By using passive voice, they emphasize the experimental process itself and effectively de-emphasize the author's persona.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Notice the contrast in the next example: They could have said \"Our segmentation network automatically segmented these scans\", but they chose to say ” These OCT scans were automatically segmented using our segmentation network“.By treating research objects as sentence subjects, they shift the reader's focus from \"who did it\" to \"what was done\".",
+   "revised_sentence": "Notice the contrast in the next example: They could have said \"Our segmentation network automatically segmented these scans\", but they chose to say \"These OCT scans were automatically segmented using our segmentation network\". By treating research objects as sentence subjects, they shift the reader's focus from \"who did it\" to \"what was done\".",
+   "change_type": "grammar",
+   "reason": "第二处引文引号方向颠倒且句间缺空格：’” These…network“.By’ 改为 '\"These…network\". By'。引号内直接引文未动。[限定词保护: 原文有could，改文保留]",
+   "hedge_check": "preserved",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "This helps establish a reliable, confident, and professional linguistic style in their academic writing.",
+   "revised_sentence": "This helps establish a reliable, confident, and professional linguistic style in their academic writing.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Page 6",
+   "revised_sentence": "Page 6",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "Next is Part 3: Nominalization.",
+   "revised_sentence": "Next is Part 3: Nominalization.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "Nominalization expresses actions or processes as nouns.",
+   "revised_sentence": "Nominalization expresses actions or processes as nouns.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "We found that the authors use this technique extensively to increase precision.",
+   "revised_sentence": "We found that the authors use this technique extensively to increase precision.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "For example, instead of saying \"we diagnose and refer patients,\" they use the noun phrase \"diagnosis and referral\" in the title to name the clinical tasks.",
+   "revised_sentence": "For example, instead of saying \"we diagnose and refer patients,\" they use the noun phrase \"diagnosis and referral\" in the title to name the clinical tasks.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Page 7",
+   "revised_sentence": "Page 7",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "Nominalization also helps with information density.",
+   "revised_sentence": "Nominalization also helps with information density.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Let's compare.",
+   "revised_sentence": "Let's compare.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "The original sentence uses \"designed for clinical evaluation and deployment\".",
+   "revised_sentence": "The original sentence uses \"designed for clinical evaluation and deployment\".",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "If we rewrite it using verbs—\"designed so that they can be evaluated and deployed\"—the sentence becomes longer and more conversational.",
+   "revised_sentence": "If we rewrite it using verbs—\"designed so that they can be evaluated and deployed\"—the sentence becomes longer and more conversational.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Thus, nominalization allows the authors to pack more information into fewer words while maintaining a formal academic tone.",
+   "revised_sentence": "Thus, nominalization allows the authors to pack more information into fewer words while maintaining a formal academic tone.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Page 8",
+   "revised_sentence": "Page 8",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "Part 4 focuses on Word Choice.",
+   "revised_sentence": "Part 4 focuses on Word Choice.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "The paper uses highly specific clinical vocabulary.",
+   "revised_sentence": "The paper uses highly specific clinical vocabulary.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Terms like \"clinically applicable,\" \"referral,\" \"triage,\" and \"sight-threatening\" carry distinct clinical meanings.",
+   "revised_sentence": "Terms like \"clinically applicable,\" \"referral,\" \"triage,\" and \"sight-threatening\" carry distinct clinical meanings.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "They distinguish the imaging method (like OCT) from disease risk and care decisions.",
+   "revised_sentence": "They distinguish the imaging method (like OCT) from disease risk and care decisions.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "This contributes to the text's precision.",
+   "revised_sentence": "This contributes to the text's precision.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Page 9",
+   "revised_sentence": "Page 9",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "The authors also use strategic hedging.",
+   "revised_sentence": "The authors also use strategic hedging.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Words like \"may\" and \"could\" are used to limit their claims.",
+   "revised_sentence": "Words like \"may\" and \"could\" are used to limit their claims.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "preserved",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "For instance, they state that it \"may not be possible\" to use the framework in other pathways.",
+   "revised_sentence": "For instance, they state that it \"may not be possible\" to use the framework in other pathways.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "preserved",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "This shows academic caution.",
+   "revised_sentence": "This shows academic caution.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Interestingly, in one instance, \"suggested\" is used, meaning the AI model recommended an incorrect decision.",
+   "revised_sentence": "Interestingly, in one instance, \"suggested\" is used, meaning the AI model recommended an incorrect decision.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "preserved",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "It acts as a subtle disclaimer, reminding readers that AI is just a tool, and final clinical decisions rely on human doctors.",
+   "revised_sentence": "It acts as a subtle disclaimer, reminding readers that AI is just a tool, and final clinical decisions rely on human doctors.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Page 10",
+   "revised_sentence": "Page 10",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "Now, let's look at Sentence Complexity.",
+   "revised_sentence": "Now, let's look at Sentence Complexity.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Our sample shows that the average sentence length is about 26 words.",
+   "revised_sentence": "Our sample shows that the average sentence length is about 26 words.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "The longest sentence is 43 words, and the shortest is 16.",
+   "revised_sentence": "The longest sentence is 43 words, and the shortest is 16.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "Page 11",
+   "revised_sentence": "Page 11",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "Despite the long sentences, the reading experience is not overwhelming.",
+   "revised_sentence": "Despite the long sentences, the reading experience is not overwhelming.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Why?",
+   "revised_sentence": "Why?",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Because 68.8% of the sentences are Simple sentences.",
+   "revised_sentence": "Because 68.8% of the sentences are simple sentences.",
+   "change_type": "terminology",
+   "reason": "术语大小写与下一句 'simple sentences' 统一：Simple 改为 simple。数字 68.8% 未动。[数据/引用保护: 未改动]",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "They use these simple sentences to state background facts clearly.",
+   "revised_sentence": "They use these simple sentences to state background facts clearly.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Complex and compound-complex sentences are reserved for explaining deeper logic and challenges.",
+   "revised_sentence": "Complex and compound-complex sentences are reserved for explaining deeper logic and challenges.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Page 12",
+   "revised_sentence": "Page 12",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "To keep the text cohesive, the authors use explicit connectives like \"First, Second, Finally\" to list the three key challenges.",
+   "revised_sentence": "To keep the text cohesive, the authors use explicit connectives like \"First, Second, Finally\" to list the three key challenges.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "They also use lexical repetition, repeating \"AI tools\" four times to anchor the topic.",
+   "revised_sentence": "They also use lexical repetition, repeating \"AI tools\" four times to anchor the topic.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "Reference words like \"such,\" \"this technology,\" and \"these criteria\" tightly bind the sentences together.",
+   "revised_sentence": "Reference words like \"such,\" \"this technology,\" and \"these criteria\" tightly bind the sentences together.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Page 13",
+   "revised_sentence": "Page 13",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "Finally, let's summarize the academic style.",
+   "revised_sentence": "Finally, let's summarize the academic style.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "We identified three main features:",
+   "revised_sentence": "We identified three main features:",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "1.",
+   "revised_sentence": "1.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "Precision: Achieved through accurate clinical terminology.",
+   "revised_sentence": "Precision: Achieved through accurate clinical terminology.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "2.",
+   "revised_sentence": "2.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "Caution: Achieved through strategic hedging words.",
+   "revised_sentence": "Caution: Achieved through strategic hedging words.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "3.",
+   "revised_sentence": "3.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "Objectivity: Achieved through heavy use of passive voice and zero-person constructions.",
+   "revised_sentence": "Objectivity: Achieved through heavy use of passive voice and zero-person constructions.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Compared to the textbook samples, this article shares similarities in using connectives and nominalization for cohesion.",
+   "revised_sentence": "Compared to the textbook samples, this article shares similarities in using connectives and nominalization for cohesion.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "However, it has a significantly higher frequency of passive voice and medical abbreviations, reflecting the specific conventions of top-tier medical journals.",
+   "revised_sentence": "However, it has a significantly higher frequency of passive voice and medical abbreviations, reflecting the specific conventions of top-tier medical journals.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Page 14",
+   "revised_sentence": "Page 14",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "preserved"
+  },
+  {
+   "original_sentence": "That concludes our group's presentation.",
+   "revised_sentence": "That concludes our group's presentation.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  },
+  {
+   "original_sentence": "Thank you for your time and attention.",
+   "revised_sentence": "Thank you for your time and attention.",
+   "change_type": "no_change",
+   "reason": "原文已清晰准确，无需修改",
+   "hedge_check": "none",
+   "data_ref_check": "none"
+  }
+ ],
+ "status": "completed",
+ "uncertainties": [
+  "Target genre not specified: the input is a classroom presentation script; spoken register (e.g., \"let's\", \"just\") is a genre feature, not an error. Only hard errors were fixed; confirm if a written academic register is required.",
+  "原句 'I am xxx from Group 3.' 中 'xxx' 为报告人姓名占位符，材料未提供真实姓名，已保留原文，请人工替换。",
+  "本 Skill 不做事实核查：'published in Nature Medicine in 2018'、'impact factor over 52'、'467 times'、'68.8%' 等数据按原文保留，其真实性不在校验范围内。"
+ ]
+}

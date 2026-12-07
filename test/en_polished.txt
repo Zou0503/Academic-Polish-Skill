@@ -1,0 +1,35 @@
+Page 1
+Good morning, Professor and fellow classmates. I am xxx from Group 3. Today, our group will analyze the academic stylistic features of a highly cited medical AI paper titled "Clinically applicable deep learning for diagnosis and referral in retinal disease."
+Page 2
+First, let’s look at the article overview and the title analysis. This paper was published in Nature Medicine in 2018, which is a top-tier journal with an impact factor over 52. The journal focuses heavily on translational medicine and clinical applications.
+Page 3
+The title of this paper is a classic example of excellent academic titling. It is specific, concise, and objective. We can break it down into four elements: The objective is "clinically applicable"; the tasks are "diagnosis and referral"; the field is "retinal disease"; and the method is "deep learning". Every word serves a purpose and clearly tells the reader what the study is about.
+Page 4
+Moving on to Part 2: Personal Pronouns. We analyzed the opening prose of the Results section. As you can see from the table, the authors rarely use second or third-person pronouns. Instead, there is a massive use of "Zero person"—467 times—compared to only 8 first-person pronouns.
+Page 5
+Now, let's look at specific examples to understand this. In this article, the authors use a combination of two sentence structures.
+First, look at the top example: "We developed our architecture..." Here, they intentionally use the first-person pronoun "We". This serves a clear purpose: to highlight the importance of the team and take credit for what they actually did in the project.
+At the same time, they also use sentences like the ones in the middle: "It was trained with 877 clinical OCT scans..." and "These OCT scans were automatically segmented using our segmentation network..." This is the use of passive voice. By using passive voice, they emphasize the experimental process itself and effectively de-emphasize the author's persona.
+Notice the contrast in the next example: They could have said "Our segmentation network automatically segmented these scans", but they chose to say "These OCT scans were automatically segmented using our segmentation network". By treating research objects as sentence subjects, they shift the reader's focus from "who did it" to "what was done". This helps establish a reliable, confident, and professional linguistic style in their academic writing.
+Page 6
+Next is Part 3: Nominalization. Nominalization expresses actions or processes as nouns. We found that the authors use this technique extensively to increase precision. For example, instead of saying "we diagnose and refer patients," they use the noun phrase "diagnosis and referral" in the title to name the clinical tasks.
+Page 7
+Nominalization also helps with information density. Let's compare. The original sentence uses "designed for clinical evaluation and deployment". If we rewrite it using verbs—"designed so that they can be evaluated and deployed"—the sentence becomes longer and more conversational. Thus, nominalization allows the authors to pack more information into fewer words while maintaining a formal academic tone.
+Page 8
+Part 4 focuses on Word Choice. The paper uses highly specific clinical vocabulary. Terms like "clinically applicable," "referral," "triage," and "sight-threatening" carry distinct clinical meanings. They distinguish the imaging method (like OCT) from disease risk and care decisions. This contributes to the text's precision.
+Page 9
+The authors also use strategic hedging. Words like "may" and "could" are used to limit their claims. For instance, they state that it "may not be possible" to use the framework in other pathways. This shows academic caution. Interestingly, in one instance, "suggested" is used, meaning the AI model recommended an incorrect decision. It acts as a subtle disclaimer, reminding readers that AI is just a tool, and final clinical decisions rely on human doctors.
+Page 10
+Now, let's look at Sentence Complexity. Our sample shows that the average sentence length is about 26 words. The longest sentence is 43 words, and the shortest is 16.
+Page 11
+Despite the long sentences, the reading experience is not overwhelming. Why? Because 68.8% of the sentences are simple sentences. They use these simple sentences to state background facts clearly. Complex and compound-complex sentences are reserved for explaining deeper logic and challenges.
+Page 12
+To keep the text cohesive, the authors use explicit connectives like "First, Second, Finally" to list the three key challenges. They also use lexical repetition, repeating "AI tools" four times to anchor the topic. Reference words like "such," "this technology," and "these criteria" tightly bind the sentences together.
+Page 13
+Finally, let's summarize the academic style. We identified three main features:
+1.  Precision: Achieved through accurate clinical terminology.
+2.  Caution: Achieved through strategic hedging words.
+3.  Objectivity: Achieved through heavy use of passive voice and zero-person constructions.
+Compared to the textbook samples, this article shares similarities in using connectives and nominalization for cohesion. However, it has a significantly higher frequency of passive voice and medical abbreviations, reflecting the specific conventions of top-tier medical journals.
+Page 14
+That concludes our group's presentation. Thank you for your time and attention.
